@@ -30,7 +30,7 @@ function applyTheme(theme) {
 
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', isDark ? '#09090b' : '#fafafa');
+    meta.setAttribute('content', isDark ? '#10100f' : '#f6f5f1');
   }
 }
 

@@ -22,7 +22,18 @@ export default {
         'danger-subtle': 'var(--danger-subtle)',
         'danger-border': 'var(--danger-border)',
       },
+      boxShadow: {
+        card: 'var(--card-shadow)',
+        dialog: 'var(--dialog-shadow)',
+      },
       fontFamily: {
+        display: [
+          '"Fraunces Variable"',
+          'Georgia',
+          'Cambria',
+          '"Times New Roman"',
+          'serif',
+        ],
         sans: [
           '"Inter Variable"',
           'Inter',
