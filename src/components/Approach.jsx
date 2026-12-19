@@ -1,86 +1,211 @@
+import { useRef, useState } from 'react';
+import { useScrollReveal } from '../hooks/useScrollReveal.js';
+
 const STEPS = [
   {
-    number: '01',
+    id: '01',
     title: 'Discover',
-    description:
-      'We talk through users, constraints, and technical risks so everyone agrees on what version one needs to do.',
-    deliverable: 'Short scope doc',
+    duration: 'Days 1-3',
+    summary:
+      'We talk through users, constraints, and technical risks so version one has a sharp boundary.',
+    output: 'Short scope doc and milestone list',
+    points: [
+      'Walk through core user flows and edge cases',
+      'Flag existing API, data, or hosting constraints early',
+      'Write down what is out of scope for v1',
+    ],
   },
   {
-    number: '02',
+    id: '02',
     title: 'Design',
-    description:
-      'We define layout grids, color tokens, and states with mobile and keyboard access considered up front.',
-    deliverable: 'UI spec & tokens',
+    duration: 'Week 1-2',
+    summary:
+      'We define layout grids, color tokens, and interactive states with mobile and keyboard access considered up front.',
+    output: 'Design tokens and interactive prototype',
+    points: [
+      'Test contrast ratios across both dark and light themes',
+      'Set typography scale and 8px spacing rhythm',
+      'Sketch loading, error, and empty states before coding',
+    ],
   },
   {
-    number: '03',
+    id: '03',
     title: 'Build',
-    description:
-      'Work ships in small pull requests with working preview links so you can test real software every week.',
-    deliverable: 'Reviewed codebase',
+    duration: 'Weekly cycles',
+    summary:
+      'Work ships in small pull requests with working preview links so you can click through real software every week.',
+    output: 'Reviewed repository and preview builds',
+    points: [
+      'Small PRs with clear intent and zero dead code',
+      'Continuous builds checked at mobile, tablet, and desktop',
+      'Direct Slack or email updates from the engineer building it',
+    ],
   },
   {
-    number: '04',
+    id: '04',
     title: 'Ship & Support',
-    description:
-      'Before launch we check performance, links, and alerts. Afterwards we hand off clean docs or stay on call.',
-    deliverable: 'Launch checklist & handoff',
+    duration: 'Launch + handoff',
+    summary:
+      'Before release we check performance, links, and error handling. Afterwards we hand off clean docs or stay on call.',
+    output: 'Launch checklist, docs, and support window',
+    points: [
+      'Verify metadata, favicons, robots.txt, and external links',
+      'Run mobile and desktop Lighthouse audits before cutover',
+      'Document setup, env vars, and deployment steps',
+    ],
   },
 ];
 
 export function Approach() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const tabRefs = useRef([]);
+  const { ref, visible } = useScrollReveal();
+
+  const activeStep = STEPS[activeIndex];
+
+  const handleKeyDown = (event, index) => {
+    let next = index;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+      next = (index + 1) % STEPS.length;
+    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+      next = (index - 1 + STEPS.length) % STEPS.length;
+    } else if (event.key === 'Home') {
+      next = 0;
+    } else if (event.key === 'End') {
+      next = STEPS.length - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    setActiveIndex(next);
+    tabRefs.current[next]?.focus();
+  };
+
   return (
     <section
       id="approach"
       aria-labelledby="approach-heading"
-      className="border-b border-border bg-surface"
+      className="border-b border-border bg-surface-alt"
     >
-      <div className="mx-auto max-w-content px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-wider text-accent-text">
-              02 / Approach
-            </p>
-            <h2
-              id="approach-heading"
-              className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-text sm:text-4xl"
-            >
-              How we work.
-            </h2>
-            <p className="mt-3 max-w-[36ch] text-sm leading-relaxed text-muted sm:text-[15px]">
-              Four plain steps. You always know what is being built and what
-              comes next.
-            </p>
+      <div
+        ref={ref}
+        className={`reveal mx-auto max-w-content px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24 ${
+          visible ? 'is-visible' : ''
+        }`}
+      >
+        <div className="max-w-xl">
+          <p className="font-mono text-xs uppercase tracking-wider text-accent-text">
+            02 / Approach
+          </p>
+          <h2
+            id="approach-heading"
+            className="mt-3 font-display text-3xl font-medium tracking-[-0.025em] text-text sm:text-4xl"
+          >
+            How we work.
+          </h2>
+        </div>
+
+        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
+          <div
+            role="tablist"
+            aria-label="Work process steps"
+            className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:col-span-4 lg:grid-cols-1 lg:gap-2"
+          >
+            {STEPS.map((step, index) => {
+              const selected = index === activeIndex;
+              return (
+                <button
+                  key={step.id}
+                  ref={(el) => {
+                    tabRefs.current[index] = el;
+                  }}
+                  id={`approach-tab-${step.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-controls={`approach-panel-${step.id}`}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setActiveIndex(index)}
+                  onKeyDown={(e) => handleKeyDown(e, index)}
+                  className={`flex items-baseline gap-3 rounded-lg border px-4 py-3.5 text-left transition-colors ${
+                    selected
+                      ? 'border-accent bg-surface text-text shadow-card'
+                      : 'border-border bg-bg text-muted hover:border-border-strong hover:text-text'
+                  }`}
+                >
+                  <span
+                    className={`font-mono text-xs font-semibold tabular-nums ${
+                      selected ? 'text-accent-text' : 'text-muted'
+                    }`}
+                  >
+                    {step.id}
+                  </span>
+                  <span className="text-sm font-medium sm:text-[15px]">
+                    {step.title}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="lg:col-span-8">
-            <ol className="divide-y divide-border border-y border-border">
-              {STEPS.map((step) => (
-                <li
-                  key={step.number}
-                  className="grid gap-3 py-6 sm:grid-cols-12 sm:gap-6 sm:py-7"
-                >
-                  <div className="flex items-baseline gap-3 sm:col-span-4">
-                    <span className="font-mono text-xs font-semibold text-accent-text tabular-nums">
-                      {step.number}
-                    </span>
-                    <h3 className="text-lg font-semibold tracking-tight text-text">
-                      {step.title}
-                    </h3>
-                  </div>
+          <div
+            id={`approach-panel-${activeStep.id}`}
+            role="tabpanel"
+            aria-labelledby={`approach-tab-${activeStep.id}`}
+            className="surface-card rounded-xl p-6 sm:p-8 lg:col-span-8"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-accent-text">
+                  Step {activeStep.id} of 04
+                </p>
+                <h3 className="mt-1 font-display text-2xl font-medium tracking-tight text-text sm:text-3xl">
+                  {activeStep.title}
+                </h3>
+              </div>
+              <span
+                aria-hidden="true"
+                className="select-none font-display text-6xl font-medium leading-none tracking-tight text-border-strong tabular-nums sm:text-7xl"
+              >
+                {activeStep.id}
+              </span>
+            </div>
 
-                  <div className="sm:col-span-8">
-                    <p className="text-sm leading-relaxed text-muted sm:text-[15px]">
-                      {step.description}
-                    </p>
-                    <p className="mt-2.5 font-mono text-[11px] text-text">
-                      Output: <span className="text-muted">{step.deliverable}</span>
-                    </p>
-                  </div>
+            <p className="mt-5 max-w-[60ch] text-sm leading-relaxed text-text sm:text-base">
+              {activeStep.summary}
+            </p>
+
+            <ul className="mt-5 space-y-2.5 text-sm text-muted">
+              {activeStep.points.map((point) => (
+                <li key={point} className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                  />
+                  <span>{point}</span>
                 </li>
               ))}
-            </ol>
+            </ul>
+
+            <dl className="mt-6 grid gap-4 border-t border-border pt-5 sm:grid-cols-2">
+              <div>
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">
+                  Typical cadence
+                </dt>
+                <dd className="mt-1 text-sm font-medium text-text">
+                  {activeStep.duration}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">
+                  Output
+                </dt>
+                <dd className="mt-1 text-sm font-medium text-text">
+                  {activeStep.output}
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </div>
