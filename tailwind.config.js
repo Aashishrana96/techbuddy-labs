@@ -28,11 +28,11 @@ export default {
       },
       fontFamily: {
         display: [
-          '"Fraunces Variable"',
-          'Georgia',
-          'Cambria',
-          '"Times New Roman"',
-          'serif',
+          '"Bricolage Grotesque Variable"',
+          '"Inter Variable"',
+          'ui-sans-serif',
+          'system-ui',
+          'sans-serif',
         ],
         sans: [
           '"Inter Variable"',

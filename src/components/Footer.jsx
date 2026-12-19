@@ -113,11 +113,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 border-t border-border pt-6 text-xs text-muted">
           <p>&copy; 2026 TechBuddy Labs. All rights reserved.</p>
-          <p className="font-mono text-[11px]">
-            Built with React, Vite &amp; Tailwind CSS
-          </p>
         </div>
       </div>
     </footer>

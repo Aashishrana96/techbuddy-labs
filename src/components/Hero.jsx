@@ -25,7 +25,7 @@ export function Hero({ onDiscussProject }) {
 
             <h1
               id="hero-heading"
-              className="mt-6 max-w-[14ch] font-display text-4xl font-medium tracking-[-0.03em] text-text sm:text-5xl sm:leading-[1.06] lg:text-[54px]"
+              className="mt-6 max-w-[14ch] font-display text-4xl font-semibold tracking-[-0.035em] text-text sm:text-5xl sm:leading-[1.06] lg:text-[56px]"
             >
               We build web apps that stay up and hold up.
             </h1>

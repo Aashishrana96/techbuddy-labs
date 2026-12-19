@@ -37,7 +37,6 @@ export function HeroEstimator({ onDiscussProject }) {
   const handleDiscuss = () => {
     onDiscussProject({
       projectType: estimate.type.formType,
-      message: estimate.prefillMessage,
     });
   };
 

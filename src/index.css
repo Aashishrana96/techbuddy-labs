@@ -92,10 +92,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.font-display {
-  font-variation-settings: 'wght' 500;
-}
-
 .skip-link {
   position: fixed;
   top: 12px;

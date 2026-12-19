@@ -1,6 +1,6 @@
 # TechBuddy Labs Landing Page
 
-I built this landing page for **TechBuddy Labs** as my Web Developer practical assessment submission. The goal was a calm, readable studio site with its own identity rather than a dark zinc SaaS template: warm off-white paper in light mode, warm charcoal in dark mode, Fraunces paired with Inter, and real interactive tools that stay lightweight.
+I built this landing page for **TechBuddy Labs** as my Web Developer practical assessment submission. The goal was a calm, readable studio site with its own identity rather than a dark zinc SaaS template: warm off-white paper in light mode, warm charcoal in dark mode, Bricolage Grotesque paired with Inter, and real interactive tools that stay lightweight.
 
 Live Preview: https://techbuddy-labs.vercel.app
 GitHub Repository: https://github.com/Aashishrana96/techbuddy-labs
@@ -10,13 +10,13 @@ GitHub Repository: https://github.com/Aashishrana96/techbuddy-labs
 - React 18 and Vite 6
 - Tailwind CSS v3 backed by CSS custom property tokens
 - `lucide-react` for UI icons
-- `@fontsource-variable/inter` and `@fontsource-variable/fraunces` (self-hosted, zero CDN requests)
+- `@fontsource-variable/inter` and `@fontsource-variable/bricolage-grotesque` (self-hosted, zero CDN requests)
 
 ## What Is Inside
 
 - **Warm light and dark themes:** Dark by default (`#10100f` charcoal with warm `#f5f4ef` ink) and a readable paper light mode (`#f6f5f1` off-white, white elevated surfaces with hairline borders and soft shadows, `#18181b` ink, `#047857` emerald accent). An inline script in `index.html` applies the saved theme before React mounts so there is no flash.
-- **Custom brand mark and editorial type:** Inter for UI copy paired with Fraunces Variable for display headings, plus a custom inline SVG `BrandMark` shared with the favicon.
-- **Interactive project estimator:** Pick a project type, rough screen/endpoint count, and pace to see a delivery estimate and suggested stack. Clicking **Discuss this project** scrolls to the Contact form and pre-fills Project Type and Message.
+- **Custom brand mark and editorial type:** Inter for UI copy paired with Bricolage Grotesque Variable for display headings, plus a custom inline SVG `BrandMark` shared with the favicon.
+- **Interactive project estimator:** Pick a project type, rough screen/endpoint count, and pace to see a delivery estimate and suggested stack. Clicking **Discuss this project** scrolls to the Contact form and selects the matching Project Type (leaving Message blank for your own words).
 - **Expandable Services accordion:** Four ruled rows (`01` to `04`) that expand one at a time with `aria-expanded` and `aria-controls` to show details, deliverables, and tags.
 - **Interactive Approach panel:** Clickable process steps with arrow-key tab navigation, oversized step numbers, and per-step checkpoints.
 - **Command palette (`Ctrl K` / `Cmd K`):** Jump to sections, toggle theme, or open the Contact form. Traps focus while open and closes with `Escape`.

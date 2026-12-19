@@ -74,9 +74,8 @@ export function ContactForm({ prefill }) {
     setValues((prev) => ({
       ...prev,
       projectType: prefill.projectType || prev.projectType,
-      message: prefill.message || prev.message,
     }));
-    setErrors((prev) => ({ ...prev, projectType: '', message: '' }));
+    setErrors((prev) => ({ ...prev, projectType: '' }));
     setSubmitError('');
     setStatus('idle');
     focusTargetRef.current = 'fullName';
@@ -221,9 +220,9 @@ export function ContactForm({ prefill }) {
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-4 py-3.5">
-                <dt className="text-muted">Delivery</dt>
+                <dt className="text-muted">Typical start</dt>
                 <dd className="font-mono text-xs text-text">
-                  {FORM_ENDPOINT ? 'Direct email' : 'Simulated preview'}
+                  Within 1-2 weeks
                 </dd>
               </div>
             </dl>
@@ -248,8 +247,8 @@ export function ContactForm({ prefill }) {
                   </h3>
                   <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
                     {deliveryMode === 'live'
-                      ? 'Your note has been delivered. We will follow up by email.'
-                      : 'This preview build simulated delivery because no form endpoint is configured yet.'}
+                      ? 'Your message has been delivered. We will follow up by email.'
+                      : 'Demo mode: connect a Formspree endpoint in VITE_FORM_ENDPOINT to deliver real emails.'}
                   </p>
                   <button
                     type="button"
@@ -309,7 +308,6 @@ export function ContactForm({ prefill }) {
                         type="text"
                         autoComplete="name"
                         required
-                        placeholder="Aarav Mehta"
                         value={values.fullName}
                         onChange={handleChange}
                         onBlur={handleBlur}
@@ -343,7 +341,6 @@ export function ContactForm({ prefill }) {
                         type="email"
                         autoComplete="email"
                         required
-                        placeholder="aarav@company.com"
                         value={values.email}
                         onChange={handleChange}
                         onBlur={handleBlur}
@@ -415,7 +412,6 @@ export function ContactForm({ prefill }) {
                       name="message"
                       rows={5}
                       required
-                      placeholder="Briefly describe what you need built and your rough timeline."
                       value={values.message}
                       onChange={handleChange}
                       onBlur={handleBlur}

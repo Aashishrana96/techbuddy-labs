@@ -13,9 +13,8 @@ export function CommandPalette({ open, onClose, isDark, onToggleTheme }) {
     () => [
       {
         id: 'estimator',
-        label: 'Open project estimator',
-        group: 'Jump',
-        hint: '#estimator',
+        label: 'Project estimator',
+        hint: 'Jump',
         icon: ArrowRight,
         run: () => {
           document.getElementById('estimator')?.scrollIntoView({ behavior: 'smooth' });
@@ -23,9 +22,8 @@ export function CommandPalette({ open, onClose, isDark, onToggleTheme }) {
       },
       {
         id: 'services',
-        label: 'Go to Services',
-        group: 'Jump',
-        hint: '#services',
+        label: 'Services',
+        hint: 'Jump',
         icon: ArrowRight,
         run: () => {
           document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
@@ -33,9 +31,8 @@ export function CommandPalette({ open, onClose, isDark, onToggleTheme }) {
       },
       {
         id: 'approach',
-        label: 'Go to Approach',
-        group: 'Jump',
-        hint: '#approach',
+        label: 'Approach',
+        hint: 'Jump',
         icon: ArrowRight,
         run: () => {
           document.getElementById('approach')?.scrollIntoView({ behavior: 'smooth' });
@@ -43,9 +40,8 @@ export function CommandPalette({ open, onClose, isDark, onToggleTheme }) {
       },
       {
         id: 'contact',
-        label: 'Open Contact form',
-        group: 'Jump',
-        hint: '#contact',
+        label: 'Contact form',
+        hint: 'Jump',
         icon: ArrowRight,
         run: () => {
           const section = document.getElementById('contact');
@@ -58,8 +54,7 @@ export function CommandPalette({ open, onClose, isDark, onToggleTheme }) {
       {
         id: 'top',
         label: 'Back to top',
-        group: 'Jump',
-        hint: '#top',
+        hint: 'Jump',
         icon: ArrowRight,
         run: () => {
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -68,19 +63,21 @@ export function CommandPalette({ open, onClose, isDark, onToggleTheme }) {
       {
         id: 'theme',
         label: isDark ? 'Switch to light theme' : 'Switch to dark theme',
-        group: 'Actions',
-        hint: isDark ? 'Light' : 'Dark',
+        hint: 'Theme',
         icon: isDark ? Sun : Moon,
         run: onToggleTheme,
       },
       {
         id: 'github',
-        label: 'View GitHub',
-        group: 'Links',
-        hint: 'github.com',
+        label: 'View GitHub repository',
+        hint: 'External',
         icon: ExternalLink,
         run: () => {
-          window.open('https://github.com/Aashishrana96/techbuddy-labs', '_blank', 'noopener,noreferrer');
+          window.open(
+            'https://github.com/Aashishrana96/techbuddy-labs',
+            '_blank',
+            'noopener,noreferrer'
+          );
         },
       },
     ],
@@ -93,7 +90,6 @@ export function CommandPalette({ open, onClose, isDark, onToggleTheme }) {
     return actions.filter(
       (item) =>
         item.label.toLowerCase().includes(q) ||
-        item.group.toLowerCase().includes(q) ||
         item.hint.toLowerCase().includes(q)
     );
   }, [actions, query]);
@@ -201,9 +197,9 @@ export function CommandPalette({ open, onClose, isDark, onToggleTheme }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
-            placeholder="Jump to a section or run a command..."
             autoComplete="off"
-            className="w-full bg-transparent text-sm text-text placeholder:text-[var(--placeholder)] focus:outline-none"
+            aria-label="Search commands"
+            className="w-full bg-transparent text-sm text-text focus:outline-none"
           />
           <button
             type="button"
@@ -217,7 +213,7 @@ export function CommandPalette({ open, onClose, isDark, onToggleTheme }) {
 
         <ul
           aria-label="Available commands"
-          className="max-h-72 overflow-y-auto p-2"
+          className="max-h-[420px] overflow-y-auto p-2"
         >
           {filtered.length === 0 ? (
             <li className="px-3 py-8 text-center text-sm text-muted">

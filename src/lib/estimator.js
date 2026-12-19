@@ -53,6 +53,5 @@ export function calculateEstimate(typeId, screenId, timelineId) {
     rangeLabel: `${minWeeks}-${maxWeeks} weeks`,
     stack,
     summaryNote,
-    prefillMessage: `Project scope from estimator:\n- Type: ${type.label}\n- Screens / endpoints: ${screens.label} (${screens.desc.toLowerCase()})\n- Pace: ${timeline.label} (${minWeeks}-${maxWeeks} weeks rough estimate)\n\nAdditional context: `,
   };
 }
