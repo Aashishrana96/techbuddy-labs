@@ -1,0 +1,6 @@
+Name: Ashish Rana
+Unstop Registered Email: aashishranjsgd@gmail.com
+Live Hosted URL: <LIVE_URL_AFTER_DEPLOY> (to be filled after deploy)
+GitHub Repository: https://github.com/Aashishrana96/techbuddy-labs
+
+Note: Built with React (Vite) and Tailwind CSS, using CSS-variable design tokens for a persistent dark/light theme with a no-flash inline script. The contact form has accessible client-side validation and a simulated async submit with a success state. No external assets or heavy libraries, so the page stays fast and the links stay stable.
