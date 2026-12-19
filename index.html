@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechBuddy Labs | Web engineering studio</title>
+    <meta
+      name="description"
+      content="TechBuddy Labs builds web applications that stay up, load fast, and make sense to the people using them."
+    />
+    <meta property="og:title" content="TechBuddy Labs | Web engineering studio" />
+    <meta
+      property="og:description"
+      content="A small web engineering studio building dependable applications for growing teams."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TechBuddy Labs" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="TechBuddy Labs | Web engineering studio" />
+    <meta
+      name="twitter:description"
+      content="A small web engineering studio building dependable applications for growing teams."
+    />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var theme = 'dark';
+        try {
+          var stored = window.localStorage.getItem('tb-theme');
+          if (stored === 'light' || stored === 'dark') {
+            theme = stored;
+          } else if (
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: light)').matches
+          ) {
+            // Default stays dark on first visit; uncomment next line to follow OS light mode.
+            // theme = 'light';
+            theme = 'dark';
+          }
+        } catch (e) {
+          theme = 'dark';
+        }
+        root.classList.toggle('dark', theme === 'dark');
+        root.style.colorScheme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#09090b' : '#fafafa');
+        }
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
