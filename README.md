@@ -1,6 +1,6 @@
 # TechBuddy Labs Landing Page
 
-I built this landing page for **TechBuddy Labs** as my Web Developer practical assessment submission. The goal was a calm, readable studio site that holds up under inspection from other engineers: clean markup, working keyboard controls, solid contrast in both themes, and no broken links or filler.
+I built this landing page for **TechBuddy Labs** as my Web Developer practical assessment submission. The goal was a calm, readable studio site with its own identity rather than a dark zinc SaaS template: warm off-white paper in light mode, warm charcoal in dark mode, Fraunces paired with Inter, and real interactive tools that stay lightweight.
 
 Live Preview: https://techbuddy-labs.vercel.app
 GitHub Repository: https://github.com/Aashishrana96/techbuddy-labs
@@ -10,16 +10,18 @@ GitHub Repository: https://github.com/Aashishrana96/techbuddy-labs
 - React 18 and Vite 6
 - Tailwind CSS v3 backed by CSS custom property tokens
 - `lucide-react` for UI icons
-- `@fontsource-variable/inter` (self-hosted Inter Variable, so there are no external font requests)
+- `@fontsource-variable/inter` and `@fontsource-variable/fraunces` (self-hosted, zero CDN requests)
 
-## Decisions and Features
+## What Is Inside
 
-- **Design restraint:** No gradients, glow effects, glassmorphism, or stock images. Services sit in a numbered ruled list (`01` to `04`) with hairline dividers instead of four identical cards, and the Approach section uses an asymmetric two-column layout so sections do not repeat the same rhythm.
-- **No-flash theming:** Dark mode is the default. An inline script in `index.html` checks `localStorage` inside `try/catch` before React mounts, sets the `dark` class and `color-scheme`, and keeps `theme-color` in sync. In light mode I used `#047857` instead of `#059669` so accent text and button labels pass WCAG AA contrast.
-- **Navigation:** Sticky header with a scroll-spy active indicator, `scroll-margin-top` on section anchors, and a hairline border that appears after scrolling. On mobile, opening the menu moves focus to the first link, `Escape` closes it and returns focus to the toggle button, and clicking a link closes it.
-- **Hero preview widget:** Plain HTML/CSS mock telemetry panel with sample data (`Performance`, `Uptime`, `Releases`), keyboard arrow navigation across tabs, and interactive uptime bars.
-- **Contact form:** Visible labels, `autocomplete` attributes, `noValidate`, blur/submit validation linked via `aria-describedby` and `aria-invalid`, focus jump to the first invalid field, ~1.2s simulated async submit with a spinner, and a `role="status"` success message. Replacing `submitInquiry` in `src/components/ContactForm.jsx` with a `fetch` call wires it to Formspree or any backend endpoint in one line.
-- **Accessibility and motion:** Skip-to-content link, `:focus-visible` outlines, semantic landmarks, one `<h1>`, and global `prefers-reduced-motion` handling.
+- **Warm light and dark themes:** Dark by default (`#10100f` charcoal with warm `#f5f4ef` ink) and a readable paper light mode (`#f6f5f1` off-white, white elevated surfaces with hairline borders and soft shadows, `#18181b` ink, `#047857` emerald accent). An inline script in `index.html` applies the saved theme before React mounts so there is no flash.
+- **Custom brand mark and editorial type:** Inter for UI copy paired with Fraunces Variable for display headings, plus a custom inline SVG `BrandMark` shared with the favicon.
+- **Interactive project estimator:** Pick a project type, rough screen/endpoint count, and pace to see a delivery estimate and suggested stack. Clicking **Discuss this project** scrolls to the Contact form and pre-fills Project Type and Message.
+- **Expandable Services accordion:** Four ruled rows (`01` to `04`) that expand one at a time with `aria-expanded` and `aria-controls` to show details, deliverables, and tags.
+- **Interactive Approach panel:** Clickable process steps with arrow-key tab navigation, oversized step numbers, and per-step checkpoints.
+- **Command palette (`Ctrl K` / `Cmd K`):** Jump to sections, toggle theme, or open the Contact form. Traps focus while open and closes with `Escape`.
+- **Subtle scroll reveal:** `IntersectionObserver` fade/translate transitions that disable automatically under `prefers-reduced-motion`.
+- **Accessible contact form with optional Formspree delivery:** Visible labels, `autocomplete`, `noValidate`, blur/submit validation, focus jump to the first invalid field, hidden honeypot (`_gotcha`), retryable inline error preserving input, spinner, `role="status"` confirmation card, and reset returning focus to Full Name.
 
 ## Local Setup
 
@@ -30,41 +32,56 @@ npm run build    # production build to dist/
 npm run preview  # serve dist/ locally
 ```
 
+## Connecting Real Email (Formspree)
+
+The contact form reads `import.meta.env.VITE_FORM_ENDPOINT`. When unset, it falls back safely to a simulated ~1.2s submit so the demo never breaks.
+
+1. Create a form at https://formspree.io and copy its endpoint URL (`https://formspree.io/f/<id>`).
+2. Copy `.env.example` to `.env` (gitignored) and set your real URL:
+   ```bash
+   VITE_FORM_ENDPOINT=https://formspree.io/f/your_form_id
+   ```
+3. In Vercel, add `VITE_FORM_ENDPOINT` under **Project Settings -> Environment Variables** for **Production**, then redeploy so Vite bakes the variable into the bundle.
+
+Never commit `.env` to git.
+
 ## Checking Links After Deploy
 
-I included a small zero-dependency crawler script you can run against any local or live URL:
-
 ```bash
-node scripts/check-links.mjs https://your-deployed-url.vercel.app
+node scripts/check-links.mjs https://techbuddy-labs.vercel.app --source
 ```
-
-It checks every `<a href>`, `<link href>`, and internal `#id` target, reports non-2xx/3xx responses, and exits non-zero if anything fails.
 
 ## Project Structure
 
 ```text
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── robots.txt
 ├── scripts/
 │   └── check-links.mjs
 ├── src/
 │   ├── components/
 │   │   ├── Approach.jsx
+│   │   ├── BrandMark.jsx
+│   │   ├── CommandPalette.jsx
 │   │   ├── ContactForm.jsx
 │   │   ├── Footer.jsx
 │   │   ├── Hero.jsx
-│   │   ├── HeroPreview.jsx
+│   │   ├── HeroEstimator.jsx
 │   │   ├── Navbar.jsx
 │   │   ├── Services.jsx
 │   │   └── ThemeToggle.jsx
 │   ├── hooks/
+│   │   ├── useScrollReveal.js
 │   │   ├── useScrollSpy.js
 │   │   └── useTheme.js
 │   ├── lib/
+│   │   ├── estimator.js
 │   │   └── validation.js
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx
+├── .env.example
 ├── index.html
 ├── postcss.config.js
 ├── tailwind.config.js
@@ -72,16 +89,3 @@ It checks every `<a href>`, `<link href>`, and internal `#id` target, reports no
 ├── README.md
 └── SUBMISSION.txt
 ```
-
-## Deployment
-
-### Vercel
-1. Push this repo to `https://github.com/Aashishrana96/techbuddy-labs`.
-2. Import the repository at https://vercel.com/new.
-3. Keep the auto-detected Vite settings (`npm run build` and `dist`), then deploy.
-4. Confirm the final live URL and update it in `README.md` and `SUBMISSION.txt`.
-
-### Netlify
-1. Import the GitHub repository in Netlify.
-2. Use build command `npm run build` and publish directory `dist`.
-3. Deploy and verify every link against the live URL with `node scripts/check-links.mjs <url>`.

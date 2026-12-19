@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Loader2 } from 'lucide-react';
+import { useScrollReveal } from '../hooks/useScrollReveal.js';
 import {
   getFirstName,
   INITIAL_FORM_VALUES,
@@ -9,24 +10,53 @@ import {
 } from '../lib/validation.js';
 
 const FIELD_ORDER = ['fullName', 'email', 'projectType', 'message'];
+const FORM_ENDPOINT = (import.meta.env.VITE_FORM_ENDPOINT || '').trim();
 
-// Replace this body with fetch('https://formspree.io/f/YOUR_ID', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) }) to connect a real backend.
-function submitInquiry() {
-  return new Promise((resolve) => {
-    window.setTimeout(() => {
-      resolve({ ok: true });
-    }, 1200);
+async function submitInquiry(payload) {
+  if (!FORM_ENDPOINT) {
+    // Fallback simulated delivery when VITE_FORM_ENDPOINT is not configured.
+    await new Promise((resolve) => window.setTimeout(resolve, 1200));
+    return { mode: 'simulated' };
+  }
+
+  const response = await fetch(FORM_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify(payload),
   });
+
+  if (!response.ok) {
+    let serverMessage = 'Could not send your message. Please try again.';
+    try {
+      const data = await response.json();
+      if (data?.errors?.[0]?.message) {
+        serverMessage = data.errors[0].message;
+      }
+    } catch {
+      // Ignore non-JSON error responses.
+    }
+    throw new Error(serverMessage);
+  }
+
+  return { mode: 'live' };
 }
 
 const INPUT_BASE =
   'block w-full rounded-md border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-[var(--placeholder)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:border-accent';
 
-export function ContactForm() {
+export function ContactForm({ prefill }) {
   const [values, setValues] = useState(INITIAL_FORM_VALUES);
+  const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [status, setStatus] = useState('idle');
+  const [submitError, setSubmitError] = useState('');
+  const [deliveryMode, setDeliveryMode] = useState(
+    FORM_ENDPOINT ? 'live' : 'simulated'
+  );
   const [submittedName, setSubmittedName] = useState('');
 
   const fieldRefs = {
@@ -36,12 +66,32 @@ export function ContactForm() {
     message: useRef(null),
   };
   const successRef = useRef(null);
-  const focusFirstFieldRef = useRef(false);
+  const focusTargetRef = useRef(null);
+  const { ref: revealRef, visible } = useScrollReveal();
 
   useEffect(() => {
-    if (status === 'idle' && focusFirstFieldRef.current) {
-      focusFirstFieldRef.current = false;
-      fieldRefs.fullName.current?.focus();
+    if (!prefill) return;
+    setValues((prev) => ({
+      ...prev,
+      projectType: prefill.projectType || prev.projectType,
+      message: prefill.message || prev.message,
+    }));
+    setErrors((prev) => ({ ...prev, projectType: '', message: '' }));
+    setSubmitError('');
+    setStatus('idle');
+    focusTargetRef.current = 'fullName';
+
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    const timer = window.setTimeout(() => {
+      fieldRefs.fullName.current?.focus({ preventScroll: true });
+    }, 320);
+    return () => window.clearTimeout(timer);
+  }, [prefill]);
+
+  useEffect(() => {
+    if (status === 'idle' && focusTargetRef.current === 'fullName') {
+      focusTargetRef.current = null;
+      fieldRefs.fullName.current?.focus({ preventScroll: true });
     } else if (status === 'success') {
       successRef.current?.focus();
     }
@@ -50,6 +100,7 @@ export function ContactForm() {
   const handleChange = (event) => {
     const { name, value } = event.target;
     setValues((prev) => ({ ...prev, [name]: value }));
+    if (submitError) setSubmitError('');
 
     if (touched[name]) {
       const nextError = validateField(name, value);
@@ -64,9 +115,16 @@ export function ContactForm() {
     setErrors((prev) => ({ ...prev, [name]: nextError }));
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
+  const submitCurrentForm = async () => {
     if (status === 'submitting') return;
+
+    // Silent success for spam bots filling the hidden honeypot field.
+    if (honeypot.trim()) {
+      setSubmittedName(getFirstName(values.fullName));
+      setDeliveryMode('simulated');
+      setStatus('success');
+      return;
+    }
 
     const validationErrors = validateForm(values);
     setTouched({
@@ -83,26 +141,41 @@ export function ContactForm() {
       return;
     }
 
+    setSubmitError('');
     setStatus('submitting');
     try {
-      await submitInquiry({
-        fullName: values.fullName.trim(),
+      const result = await submitInquiry({
+        name: values.fullName.trim(),
         email: values.email.trim(),
         projectType: values.projectType,
         message: values.message.trim(),
+        _gotcha: honeypot,
       });
+      setDeliveryMode(result.mode);
       setSubmittedName(getFirstName(values.fullName));
       setStatus('success');
-    } catch {
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error && error.message
+          ? error.message
+          : 'Network error while sending. Your message was kept below.'
+      );
       setStatus('error');
     }
   };
 
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    void submitCurrentForm();
+  };
+
   const handleReset = () => {
-    focusFirstFieldRef.current = true;
+    focusTargetRef.current = 'fullName';
     setValues(INITIAL_FORM_VALUES);
+    setHoneypot('');
     setErrors({});
     setTouched({});
+    setSubmitError('');
     setStatus('idle');
     setSubmittedName('');
   };
@@ -118,7 +191,12 @@ export function ContactForm() {
 
   return (
     <section id="contact" aria-labelledby="contact-heading">
-      <div className="mx-auto max-w-content px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div
+        ref={revealRef}
+        className={`reveal mx-auto max-w-content px-4 py-16 sm:px-6 sm:py-24 lg:px-8 ${
+          visible ? 'is-visible' : ''
+        }`}
+      >
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <p className="font-mono text-xs uppercase tracking-wider text-accent-text">
@@ -126,7 +204,7 @@ export function ContactForm() {
             </p>
             <h2
               id="contact-heading"
-              className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-text sm:text-4xl"
+              className="mt-3 font-display text-3xl font-medium tracking-[-0.025em] text-text sm:text-4xl"
             >
               Tell us what you are building.
             </h2>
@@ -143,16 +221,16 @@ export function ContactForm() {
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-4 py-3.5">
-                <dt className="text-muted">Submission mode</dt>
+                <dt className="text-muted">Delivery</dt>
                 <dd className="font-mono text-xs text-text">
-                  Simulated preview
+                  {FORM_ENDPOINT ? 'Direct email' : 'Simulated preview'}
                 </dd>
               </div>
             </dl>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="theme-surface rounded-lg border border-border bg-surface p-6 sm:p-8">
+            <div className="surface-card rounded-xl p-6 sm:p-8">
               {status === 'success' ? (
                 <div
                   ref={successRef}
@@ -164,13 +242,14 @@ export function ContactForm() {
                   <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-accent-border bg-accent-subtle text-accent-text">
                     <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-5 text-xl font-semibold tracking-tight text-text">
+                  <h3 className="mt-5 font-display text-2xl font-medium tracking-tight text-text">
                     Thanks, {submittedName}. We&apos;ll reply within 1 business
                     day.
                   </h3>
                   <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
-                    This preview build simulates form delivery. Use the button
-                    below to send another message.
+                    {deliveryMode === 'live'
+                      ? 'Your note has been delivered. We will follow up by email.'
+                      : 'This preview build simulated delivery because no form endpoint is configured yet.'}
                   </p>
                   <button
                     type="button"
@@ -182,13 +261,36 @@ export function ContactForm() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  {/* Hidden honeypot field for basic spam filtering */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute -left-[9999px] h-px w-px overflow-hidden"
+                  >
+                    <label htmlFor="_gotcha">Leave this field empty</label>
+                    <input
+                      id="_gotcha"
+                      name="_gotcha"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                    />
+                  </div>
+
                   {status === 'error' && (
                     <div
                       role="alert"
-                      className="rounded-md border border-[var(--danger-border)] bg-[var(--danger-subtle)] px-4 py-3 text-sm text-danger"
+                      className="flex flex-col gap-3 rounded-md border border-[var(--danger-border)] bg-[var(--danger-subtle)] px-4 py-3 text-sm text-danger sm:flex-row sm:items-center sm:justify-between"
                     >
-                      Something went wrong while sending your message. Please
-                      try again.
+                      <span>{submitError}</span>
+                      <button
+                        type="button"
+                        onClick={() => void submitCurrentForm()}
+                        className="inline-flex h-8 shrink-0 items-center justify-center rounded-md border border-[var(--danger-border)] bg-surface px-3 text-xs font-medium text-danger transition-colors hover:bg-bg"
+                      >
+                        Retry
+                      </button>
                     </div>
                   )}
 
@@ -311,7 +413,7 @@ export function ContactForm() {
                       ref={fieldRefs.message}
                       id="message"
                       name="message"
-                      rows={4}
+                      rows={5}
                       required
                       placeholder="Briefly describe what you need built and your rough timeline."
                       value={values.message}
