@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { useScrollSpy } from '../hooks/useScrollSpy.js';
+import { BrandMark } from './BrandMark.jsx';
 import { ThemeToggle } from './ThemeToggle.jsx';
 
 const NAV_LINKS = [
@@ -11,38 +12,7 @@ const NAV_LINKS = [
 
 const SECTION_IDS = NAV_LINKS.map((item) => item.id);
 
-function BrandMark() {
-  return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 32 32"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <rect
-        x="0.75"
-        y="0.75"
-        width="30.5"
-        height="30.5"
-        rx="6.25"
-        fill="var(--surface)"
-        stroke="var(--border-strong)"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M9.5 11.5h13M16 11.5v10"
-        stroke="var(--text)"
-        strokeWidth="2.5"
-        strokeLinecap="square"
-      />
-      <circle cx="22.5" cy="21" r="2.5" fill="var(--accent)" />
-    </svg>
-  );
-}
-
-export function Navbar({ isDark, onToggleTheme }) {
+export function Navbar({ isDark, onToggleTheme, onOpenPalette }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const activeId = useScrollSpy(SECTION_IDS, 128);
@@ -106,8 +76,10 @@ export function Navbar({ isDark, onToggleTheme }) {
           href="#top"
           className="inline-flex items-center gap-2.5 rounded-md py-1 text-[15px] font-semibold tracking-tight text-text transition-colors hover:text-text"
         >
-          <BrandMark />
-          <span>TechBuddy Labs</span>
+          <BrandMark size={26} />
+          <span className="font-display text-base font-medium tracking-tight">
+            TechBuddy Labs
+          </span>
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
@@ -119,9 +91,7 @@ export function Navbar({ isDark, onToggleTheme }) {
                 href={item.href}
                 aria-current={isActive ? 'true' : undefined}
                 className={`relative rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'text-text'
-                    : 'text-muted hover:text-text'
+                  isActive ? 'text-text' : 'text-muted hover:text-text'
                 }`}
               >
                 {item.label}
@@ -136,7 +106,19 @@ export function Navbar({ isDark, onToggleTheme }) {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex">
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            aria-label="Search commands (Ctrl K)"
+            className="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-surface px-2.5 text-xs text-muted transition-colors hover:border-border-strong hover:text-text"
+          >
+            <Search className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden lg:inline">Search</span>
+            <kbd className="rounded border border-border bg-surface-alt px-1.5 py-0.5 font-mono text-[10px] font-medium text-text">
+              Ctrl K
+            </kbd>
+          </button>
           <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
           <a
             href="#contact"
@@ -147,6 +129,14 @@ export function Navbar({ isDark, onToggleTheme }) {
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            aria-label="Open command palette"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:text-text"
+          >
+            <Search className="h-4 w-4" aria-hidden="true" />
+          </button>
           <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
           <button
             ref={menuButtonRef}
@@ -184,8 +174,8 @@ export function Navbar({ isDark, onToggleTheme }) {
                 aria-current={isActive ? 'true' : undefined}
                 className={`flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-surface text-text border border-border'
-                    : 'text-muted hover:bg-surface hover:text-text border border-transparent'
+                    ? 'border border-border bg-surface text-text'
+                    : 'border border-transparent text-muted hover:bg-surface hover:text-text'
                 }`}
               >
                 <span>{item.label}</span>
@@ -198,7 +188,7 @@ export function Navbar({ isDark, onToggleTheme }) {
               </a>
             );
           })}
-          <div className="mt-2 pt-3 border-t border-border">
+          <div className="mt-2 border-t border-border pt-3">
             <a
               href="#contact"
               onClick={closeMobileMenu}

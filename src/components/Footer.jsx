@@ -1,3 +1,5 @@
+import { BrandMark } from './BrandMark.jsx';
+
 const QUICK_LINKS = [
   { label: 'Services', href: '#services' },
   { label: 'Approach', href: '#approach' },
@@ -7,7 +9,7 @@ const QUICK_LINKS = [
 const SOCIAL_LINKS = [
   {
     name: 'GitHub',
-    href: 'https://github.com',
+    href: 'https://github.com/Aashishrana96/techbuddy-labs',
     icon: (
       <svg
         width="16"
@@ -63,37 +65,6 @@ const SOCIAL_LINKS = [
   },
 ];
 
-function BrandMark() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 32 32"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <rect
-        x="0.75"
-        y="0.75"
-        width="30.5"
-        height="30.5"
-        rx="6.25"
-        fill="var(--surface)"
-        stroke="var(--border-strong)"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M9.5 11.5h13M16 11.5v10"
-        stroke="var(--text)"
-        strokeWidth="2.5"
-        strokeLinecap="square"
-      />
-      <circle cx="22.5" cy="21" r="2.5" fill="var(--accent)" />
-    </svg>
-  );
-}
-
 export function Footer() {
   return (
     <footer className="border-t border-border bg-bg">
@@ -102,10 +73,12 @@ export function Footer() {
           <div className="space-y-2">
             <a
               href="#top"
-              className="inline-flex items-center gap-2 rounded-md text-sm font-semibold tracking-tight text-text"
+              className="inline-flex items-center gap-2 rounded-md text-text"
             >
-              <BrandMark />
-              <span>TechBuddy Labs</span>
+              <BrandMark size={22} />
+              <span className="font-display text-sm font-medium tracking-tight">
+                TechBuddy Labs
+              </span>
             </a>
             <p className="text-xs text-muted">
               Web apps built to stay up and hold up.
