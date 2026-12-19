@@ -2,7 +2,7 @@
 
 I built this landing page for **TechBuddy Labs** as my Web Developer practical assessment submission. The goal was a calm, readable studio site that holds up under inspection from other engineers: clean markup, working keyboard controls, solid contrast in both themes, and no broken links or filler.
 
-Live Preview: `<LIVE_URL_AFTER_DEPLOY>` (to be filled after deploy)
+Live Preview: https://techbuddy-labs.vercel.app
 GitHub Repository: https://github.com/Aashishrana96/techbuddy-labs
 
 ## Stack
