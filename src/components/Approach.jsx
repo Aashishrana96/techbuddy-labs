@@ -90,7 +90,7 @@ export function Approach() {
     >
       <div
         ref={ref}
-        className={`reveal mx-auto max-w-content px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24 ${
+        className={`reveal mx-auto max-w-content px-4 py-16 sm:px-6 sm:py-24 lg:px-8 ${
           visible ? 'is-visible' : ''
         }`}
       >
@@ -128,10 +128,10 @@ export function Approach() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActiveIndex(index)}
                   onKeyDown={(e) => handleKeyDown(e, index)}
-                  className={`flex items-baseline gap-3 rounded-lg border px-4 py-3.5 text-left transition-colors ${
+                  className={`flex min-h-[44px] items-baseline gap-3 rounded-lg border px-4 py-3.5 text-left transition-colors ${
                     selected
                       ? 'border-accent bg-surface text-text shadow-card'
-                      : 'border-border bg-bg text-muted hover:border-border-strong hover:text-text'
+                      : 'border-border bg-bg text-muted hover:border-border-strong hover:bg-surface hover:text-text'
                   }`}
                 >
                   <span
@@ -172,7 +172,7 @@ export function Approach() {
               </span>
             </div>
 
-            <p className="mt-5 max-w-[60ch] text-sm leading-relaxed text-text sm:text-base">
+            <p className="mt-5 max-w-[60ch] text-pretty text-sm leading-relaxed text-text sm:text-base">
               {activeStep.summary}
             </p>
 

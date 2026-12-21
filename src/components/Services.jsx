@@ -88,12 +88,12 @@ export function Services() {
             </p>
             <h2
               id="services-heading"
-              className="mt-3 font-display text-3xl font-medium tracking-[-0.025em] text-text sm:text-4xl"
+              className="mt-3 text-balance font-display text-3xl font-medium tracking-[-0.025em] text-text sm:text-4xl"
             >
               What we take on.
             </h2>
           </div>
-          <p className="text-sm leading-relaxed text-muted sm:text-[15px] lg:col-span-5 lg:text-right">
+          <p className="text-pretty text-sm leading-relaxed text-muted sm:text-[15px] lg:col-span-5 lg:text-right">
             Select any row to inspect how we work and what you receive at
             handoff.
           </p>
@@ -108,8 +108,10 @@ export function Services() {
             return (
               <div
                 key={service.id}
-                className={`transition-colors ${
-                  isOpen ? 'bg-surface shadow-card' : 'hover:bg-surface'
+                className={`border-l-2 transition-colors ${
+                  isOpen
+                    ? 'border-l-accent bg-surface shadow-card'
+                    : 'border-l-transparent hover:bg-surface'
                 }`}
               >
                 <h3>
@@ -133,7 +135,7 @@ export function Services() {
                       <span className="block font-display text-lg font-medium tracking-tight text-text sm:text-xl">
                         {service.title}
                       </span>
-                      <span className="mt-1.5 block max-w-[58ch] text-sm leading-relaxed text-muted">
+                      <span className="mt-1.5 block max-w-[62ch] text-pretty text-sm leading-relaxed text-muted">
                         {service.summary}
                       </span>
                     </div>

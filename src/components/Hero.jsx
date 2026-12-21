@@ -12,7 +12,7 @@ export function Hero({ onDiscussProject }) {
       aria-labelledby="hero-heading"
       className="border-b border-border"
     >
-      <div className="mx-auto max-w-content px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-16 lg:px-8 lg:pb-28 lg:pt-20">
+      <div className="mx-auto max-w-content px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-muted shadow-card">
@@ -25,12 +25,12 @@ export function Hero({ onDiscussProject }) {
 
             <h1
               id="hero-heading"
-              className="mt-6 max-w-[14ch] font-display text-4xl font-semibold tracking-[-0.035em] text-text sm:text-5xl sm:leading-[1.06] lg:text-[56px]"
+              className="mt-6 max-w-[14ch] text-balance font-display text-4xl font-semibold tracking-[-0.035em] text-text sm:text-5xl sm:leading-[1.06] lg:text-[56px]"
             >
               We build web apps that stay up and hold up.
             </h1>
 
-            <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-muted sm:text-[17px]">
+            <p className="mt-5 max-w-[46ch] text-pretty text-base leading-relaxed text-muted sm:text-[17px]">
               TechBuddy Labs builds fast, readable web products for startups
               that want to ship early without inheriting a brittle codebase.
             </p>

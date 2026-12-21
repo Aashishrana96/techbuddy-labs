@@ -45,7 +45,7 @@ async function submitInquiry(payload) {
 }
 
 const INPUT_BASE =
-  'block w-full rounded-md border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-[var(--placeholder)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:border-accent';
+  'block min-h-[44px] w-full rounded-md border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-[var(--placeholder)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:border-accent';
 
 export function ContactForm({ prefill }) {
   const [values, setValues] = useState(INITIAL_FORM_VALUES);
@@ -203,7 +203,7 @@ export function ContactForm({ prefill }) {
             </p>
             <h2
               id="contact-heading"
-              className="mt-3 font-display text-3xl font-medium tracking-[-0.025em] text-text sm:text-4xl"
+              className="mt-3 text-balance font-display text-3xl font-medium tracking-[-0.025em] text-text sm:text-4xl"
             >
               Tell us what you are building.
             </h2>

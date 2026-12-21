@@ -73,7 +73,7 @@ export function Footer() {
           <div className="space-y-2">
             <a
               href="#top"
-              className="inline-flex items-center gap-2 rounded-md text-text"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md text-text sm:min-h-0"
             >
               <BrandMark size={22} />
               <span className="font-display text-sm font-medium tracking-tight">
@@ -85,12 +85,12 @@ export function Footer() {
             </p>
           </div>
 
-          <nav aria-label="Footer" className="flex flex-wrap items-center gap-6">
+          <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {QUICK_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm text-muted transition-colors hover:text-text"
+                className="inline-flex min-h-[44px] items-center text-sm text-muted transition-colors hover:text-text sm:min-h-0"
               >
                 {link.label}
               </a>
@@ -105,7 +105,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${item.name} (opens in a new tab)`}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:text-text"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:text-text sm:h-9 sm:w-9"
               >
                 {item.icon}
               </a>

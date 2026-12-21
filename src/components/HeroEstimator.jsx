@@ -13,7 +13,7 @@ function OptionButton({ selected, onClick, children, className = '' }) {
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`rounded-md border px-3 py-2 text-xs font-medium transition-colors ${
+      className={`min-h-[44px] rounded-md border px-3 py-2 text-xs font-medium transition-colors sm:min-h-[40px] ${
         selected
           ? 'border-accent bg-accent-subtle text-accent-text'
           : 'border-border bg-bg text-muted hover:border-border-strong hover:text-text'
@@ -53,7 +53,7 @@ export function HeroEstimator({ onDiscussProject }) {
           </p>
           <h2
             id="estimator-heading"
-            className="mt-1 font-display text-xl font-medium tracking-tight text-text"
+            className="mt-1 font-display text-lg font-medium tracking-tight text-text sm:text-xl"
           >
             Rough out a project
           </h2>

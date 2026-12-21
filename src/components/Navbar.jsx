@@ -74,7 +74,7 @@ export function Navbar({ isDark, onToggleTheme, onOpenPalette }) {
       <div className="mx-auto flex h-16 max-w-content items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#top"
-          className="inline-flex items-center gap-2.5 rounded-md py-1 text-[15px] font-semibold tracking-tight text-text transition-colors hover:text-text"
+          className="inline-flex min-h-[44px] items-center gap-2.5 rounded-md py-1 text-[15px] font-semibold tracking-tight text-text transition-colors hover:text-text md:min-h-0"
         >
           <BrandMark size={26} />
           <span className="font-display text-base font-medium tracking-tight">
@@ -110,7 +110,6 @@ export function Navbar({ isDark, onToggleTheme, onOpenPalette }) {
           <button
             type="button"
             onClick={onOpenPalette}
-            aria-label="Search commands (Ctrl K)"
             className="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-surface px-2.5 text-xs text-muted transition-colors hover:border-border-strong hover:text-text"
           >
             <Search className="h-3.5 w-3.5" aria-hidden="true" />
@@ -133,7 +132,7 @@ export function Navbar({ isDark, onToggleTheme, onOpenPalette }) {
             type="button"
             onClick={onOpenPalette}
             aria-label="Open command palette"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:text-text"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:text-text"
           >
             <Search className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -145,7 +144,7 @@ export function Navbar({ isDark, onToggleTheme, onOpenPalette }) {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-surface text-text transition-colors hover:border-border-strong"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface text-text transition-colors hover:border-border-strong"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -172,7 +171,7 @@ export function Navbar({ isDark, onToggleTheme, onOpenPalette }) {
                 href={item.href}
                 onClick={closeMobileMenu}
                 aria-current={isActive ? 'true' : undefined}
-                className={`flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
+                className={`flex min-h-[44px] items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
                   isActive
                     ? 'border border-border bg-surface text-text'
                     : 'border border-transparent text-muted hover:bg-surface hover:text-text'
@@ -192,7 +191,7 @@ export function Navbar({ isDark, onToggleTheme, onOpenPalette }) {
             <a
               href="#contact"
               onClick={closeMobileMenu}
-              className="flex h-10 w-full items-center justify-center rounded-md bg-accent px-4 text-sm font-medium text-accent-fg transition-colors hover:bg-accent-hover"
+              className="flex h-11 w-full items-center justify-center rounded-md bg-accent px-4 text-sm font-medium text-accent-fg transition-colors hover:bg-accent-hover"
             >
               Start a Project
             </a>
