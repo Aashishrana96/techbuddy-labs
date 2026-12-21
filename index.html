@@ -8,6 +8,7 @@
       name="description"
       content="TechBuddy Labs builds web applications that stay up, load fast, and make sense to the people using them."
     />
+    <link rel="canonical" href="https://techbuddy-labs.vercel.app/" />
     <meta property="og:title" content="TechBuddy Labs | Web engineering studio" />
     <meta
       property="og:description"
@@ -15,13 +16,38 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TechBuddy Labs" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:url" content="https://techbuddy-labs.vercel.app/" />
+    <meta
+      property="og:image"
+      content="https://techbuddy-labs.vercel.app/og-image.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="TechBuddy Labs - We build web apps that stay up and hold up."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="TechBuddy Labs | Web engineering studio" />
     <meta
       name="twitter:description"
       content="A small web engineering studio building dependable applications for growing teams."
     />
-    <meta name="theme-color" content="#10100f" />
+    <meta
+      name="twitter:image"
+      content="https://techbuddy-labs.vercel.app/og-image.png"
+    />
+    <meta
+      name="theme-color"
+      content="#f6f5f1"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#10100f"
+      media="(prefers-color-scheme: dark)"
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
       (function () {
@@ -44,10 +70,6 @@
         }
         root.classList.toggle('dark', theme === 'dark');
         root.style.colorScheme = theme;
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) {
-          meta.setAttribute('content', theme === 'dark' ? '#10100f' : '#f6f5f1');
-        }
       })();
     </script>
   </head>

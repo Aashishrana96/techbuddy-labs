@@ -27,11 +27,6 @@ function applyTheme(theme) {
   const isDark = theme === 'dark';
   root.classList.toggle('dark', isDark);
   root.style.colorScheme = theme;
-
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) {
-    meta.setAttribute('content', isDark ? '#10100f' : '#f6f5f1');
-  }
 }
 
 export function useTheme() {
