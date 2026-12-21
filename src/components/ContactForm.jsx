@@ -248,7 +248,7 @@ export function ContactForm({ prefill }) {
                   <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
                     {deliveryMode === 'live'
                       ? 'Your message has been delivered. We will follow up by email.'
-                      : 'Demo mode: connect a Formspree endpoint in VITE_FORM_ENDPOINT to deliver real emails.'}
+                      : 'Thank you for testing the form. This preview does not transmit emails.'}
                   </p>
                   <button
                     type="button"
