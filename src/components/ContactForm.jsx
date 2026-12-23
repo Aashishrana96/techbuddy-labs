@@ -29,16 +29,7 @@ async function submitInquiry(payload) {
   });
 
   if (!response.ok) {
-    let serverMessage = 'Could not send your message. Please try again.';
-    try {
-      const data = await response.json();
-      if (data?.errors?.[0]?.message) {
-        serverMessage = data.errors[0].message;
-      }
-    } catch {
-      // Ignore non-JSON error responses.
-    }
-    throw new Error(serverMessage);
+    throw new Error('Something went wrong sending your message. Please try again.');
   }
 
   return { mode: 'live' };
@@ -153,12 +144,8 @@ export function ContactForm({ prefill }) {
       setDeliveryMode(result.mode);
       setSubmittedName(getFirstName(values.fullName));
       setStatus('success');
-    } catch (error) {
-      setSubmitError(
-        error instanceof Error && error.message
-          ? error.message
-          : 'Network error while sending. Your message was kept below.'
-      );
+    } catch {
+      setSubmitError('Something went wrong sending your message. Please try again.');
       setStatus('error');
     }
   };
@@ -248,7 +235,7 @@ export function ContactForm({ prefill }) {
                   <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
                     {deliveryMode === 'live'
                       ? 'Your message has been delivered. We will follow up by email.'
-                      : 'Thank you for testing the form. This preview does not transmit emails.'}
+                      : 'Your message was recorded in this preview.'}
                   </p>
                   <button
                     type="button"
